@@ -3,8 +3,7 @@
 Conventions for working in this repository. Follow them when making changes.
 
 ## Module layout
-- `idporten-access-log-spring-boot-3-starter` / `-4-starter`, in the directories `boot3` / `boot4` (short,
-  because Dependabot puts the directory in every pull request title) — the only real Maven modules and the only
+- `idporten-access-log-spring-boot-3-starter` / `-4-starter` — the only real Maven modules and the only
   published artifacts. Each is a thin starter that brings its own Spring Boot, Tomcat, Jackson, Logback and
   logback-access versions, and is **self-contained** (the shared code/resources below are compiled/copied
   into each starter jar).
@@ -118,5 +117,5 @@ diffs reviewable and prevents a fix landing in one starter but not the other.
   without a brittle fixed `sleep`.
 
 ## Build / validate
-- Targeted: `mvn -pl boot3,boot4 -am test`
+- Targeted: `mvn -pl idporten-access-log-spring-boot-3-starter,idporten-access-log-spring-boot-4-starter -am test`
 - Verify pins unchanged with `mvn -pl <starter> dependency:tree` after POM edits.
