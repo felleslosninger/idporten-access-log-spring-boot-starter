@@ -11,11 +11,35 @@ on:
       - main
 
 jobs:
+  # Dependabot titles for the per-starter entries exceed the 100 character limit:
+  # "Bump <groupId>:<artifactId> from A to B in /<starter directory> [in the <group> group]".
+  # Drop the groupId and the group suffix; the artifactId and the directory say enough.
+  shorten-dependabot-title:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    outputs:
+      title: ${{ steps.shorten.outputs.title }}
+    steps:
+      - id: shorten
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ github.event.pull_request.title }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          short=$(sed -E 's/(Bump )[^ :]+:/\1/; s/ in the [^ ]+ group$//' <<<"$TITLE")
+          if [ "$short" != "$TITLE" ]; then gh pr edit "$PR_URL" --title "$short"; fi
+          echo "title=$short" >> "$GITHUB_OUTPUT"
+
   pull-request-checks:
+    needs: shorten-dependabot-title
+    if: ${{ !failure() && !cancelled() }}
     permissions:
       contents: write
       pull-requests: write
     uses: felleslosninger/github-workflows/.github/workflows/ci-pr-checks-lib.yml@main
     with:
       java-version: 17
+      pull-request-title: ${{ needs.shorten-dependabot-title.outputs.title }}
     secrets: inherit
