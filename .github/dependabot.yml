@@ -1,43 +1,54 @@
 version: 2
+
+# Ownership: the "/" entry updates only what the parent POM versions (OpenTelemetry and build plugins).
+# Each starter entry updates everything else in its own POM, so a new starter dependency needs no change here.
+# One entry spanning both starters would write the same version into both (Tomcat 10.1.x into the Boot 4 starter).
+# The three groupIds under "/" allow and under each starter's ignore must stay identical.
 updates:
   - package-ecosystem: "maven"
     directory: "/"
     schedule:
       interval: "daily"
-    ignore:
-      # Updated by the per-starter groups below
-      - dependency-name: "org.springframework.boot:*"
-      - dependency-name: "ch.qos.logback:*"
-      - dependency-name: "ch.qos.logback.access:*"
-      - dependency-name: "org.apache.tomcat:*"
-        update-types: ["version-update:semver-major"]
+    allow:
+      - dependency-name: "io.opentelemetry:*"
+      - dependency-name: "org.apache.maven.plugins:*"
+      - dependency-name: "org.codehaus.mojo:*"
 
   - package-ecosystem: "maven"
     directory: "/idporten-access-log-spring-boot-3-starter"
     schedule:
       interval: "daily"
-    allow:
-      - dependency-name: "org.springframework.boot:*"
-      - dependency-name: "ch.qos.logback:*"
-      - dependency-name: "ch.qos.logback.access:*"
     ignore:
+      - dependency-name: "io.opentelemetry:*"
+      - dependency-name: "org.apache.maven.plugins:*"
+      - dependency-name: "org.codehaus.mojo:*"
       - dependency-name: "org.springframework.boot:*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "org.apache.tomcat:*"
+        update-types: ["version-update:semver-major"]
+      # 9.x requires Jackson 3
+      - dependency-name: "net.logstash.logback:*"
         update-types: ["version-update:semver-major"]
     groups:
       spring-boot-3-logback:
-        patterns: ["*"]
+        patterns:
+          - "org.springframework.boot:*"
+          - "ch.qos.logback*"
 
   - package-ecosystem: "maven"
     directory: "/idporten-access-log-spring-boot-4-starter"
     schedule:
       interval: "daily"
-    allow:
-      - dependency-name: "org.springframework.boot:*"
-      - dependency-name: "ch.qos.logback:*"
-      - dependency-name: "ch.qos.logback.access:*"
     ignore:
+      - dependency-name: "io.opentelemetry:*"
+      - dependency-name: "org.apache.maven.plugins:*"
+      - dependency-name: "org.codehaus.mojo:*"
       - dependency-name: "org.springframework.boot:*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "org.apache.tomcat:*"
         update-types: ["version-update:semver-major"]
     groups:
       spring-boot-4-logback:
-        patterns: ["*"]
+        patterns:
+          - "org.springframework.boot:*"
+          - "ch.qos.logback*"
