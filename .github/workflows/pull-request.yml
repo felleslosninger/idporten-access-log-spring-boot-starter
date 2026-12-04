@@ -11,11 +11,37 @@ on:
       - main
 
 jobs:
+  # A Dependabot title over the 100 character limit is shortened by dropping the groupId and the
+  # " in the <group> group" suffix. Shorter titles are left as Dependabot wrote them.
+  shorten-dependabot-title:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    outputs:
+      title: ${{ steps.shorten.outputs.title }}
+    steps:
+      - id: shorten
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ github.event.pull_request.title }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          short="$TITLE"
+          if [ "${#TITLE}" -gt 100 ]; then
+            short=$(sed -E 's/(Bump )[^ :]+:/\1/; s/ in the [^ ]+ group$//' <<<"$TITLE")
+            gh pr edit "$PR_URL" --title "$short"
+          fi
+          echo "title=$short" >> "$GITHUB_OUTPUT"
+
   pull-request-checks:
+    needs: shorten-dependabot-title
+    if: ${{ !failure() && !cancelled() }}
     permissions:
       contents: write
       pull-requests: write
     uses: felleslosninger/github-workflows/.github/workflows/ci-pr-checks-lib.yml@main
     with:
       java-version: 17
+      pull-request-title: ${{ needs.shorten-dependabot-title.outputs.title }}
     secrets: inherit
