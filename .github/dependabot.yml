@@ -1,8 +1,3 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://help.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
-
 version: 2
 updates:
   - package-ecosystem: "maven"
@@ -10,10 +5,39 @@ updates:
     schedule:
       interval: "daily"
     ignore:
-      # Prevent Spring Boot major version upgrades
-      # module 3-starter on 3.x, module 4-starter on 4.x
+      # Updated by the per-starter groups below
       - dependency-name: "org.springframework.boot:*"
-        update-types: ["version-update:semver-major"]
-      # Prevent Tomcat major version upgrades (10.x for SB3, 11.x for SB4)
+      - dependency-name: "ch.qos.logback:*"
+      - dependency-name: "ch.qos.logback.access:*"
       - dependency-name: "org.apache.tomcat:*"
         update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: "maven"
+    directory: "/idporten-access-log-spring-boot-3-starter"
+    schedule:
+      interval: "daily"
+    allow:
+      - dependency-name: "org.springframework.boot:*"
+      - dependency-name: "ch.qos.logback:*"
+      - dependency-name: "ch.qos.logback.access:*"
+    ignore:
+      - dependency-name: "org.springframework.boot:*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      spring-boot-3-logback:
+        patterns: ["*"]
+
+  - package-ecosystem: "maven"
+    directory: "/idporten-access-log-spring-boot-4-starter"
+    schedule:
+      interval: "daily"
+    allow:
+      - dependency-name: "org.springframework.boot:*"
+      - dependency-name: "ch.qos.logback:*"
+      - dependency-name: "ch.qos.logback.access:*"
+    ignore:
+      - dependency-name: "org.springframework.boot:*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      spring-boot-4-logback:
+        patterns: ["*"]
