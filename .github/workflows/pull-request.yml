@@ -18,6 +18,4 @@ jobs:
     uses: felleslosninger/github-workflows/.github/workflows/ci-pr-checks-lib.yml@main
     with:
       java-version: 17
-      # Dependabot appends " in /<starter directory>" (46 chars) to the titles of per-starter pull requests
-      pull-request-max-length-title: "150"
     secrets: inherit
