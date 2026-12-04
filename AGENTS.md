@@ -89,8 +89,8 @@ diffs reviewable and prevents a fix landing in one starter but not the other.
   better if it expects a core version Spring Boot doesn't ship.
 - **Patch bumps can break too.** logback-access pins an *exact* logback-core version; even a patch mismatch
   (e.g. `1.5.37` vs `1.5.38`) triggers the startup warning. Do not assume semver compatibility.
-- **Dependabot updates logback-core/classic independently.** PRs that bump only `logback.version`
-  (or only `logback-access.version`) are the most common source of mismatch — scrutinise them and bump the pair.
+- **Dependabot groups the set per starter.** Spring Boot, logback and logback-access arrive as one PR per
+  starter (`.github/dependabot.yml`). It is red until the releases line up; don't merge it red.
 - **Spring Boot upgrades move Logback transitively.** When bumping `spring-boot.version`, the BOM may pull a
   new logback-core. In the Boot 4 starter the safety-net test then fails until `logback-access.version` is moved
   to the matching release; that failure is intended, since consumers on that Boot version would get the warning.
