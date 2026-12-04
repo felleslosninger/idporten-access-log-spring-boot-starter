@@ -15,7 +15,7 @@ updates:
       - dependency-name: "org.codehaus.mojo:*"
 
   - package-ecosystem: "maven"
-    directory: "/idporten-access-log-spring-boot-3-starter"
+    directory: "/boot3"
     schedule:
       interval: "daily"
     ignore:
@@ -30,13 +30,13 @@ updates:
       - dependency-name: "net.logstash.logback:*"
         update-types: ["version-update:semver-major"]
     groups:
-      spring-boot-3-logback:
+      logback:
         patterns:
           - "org.springframework.boot:*"
           - "ch.qos.logback*"
 
   - package-ecosystem: "maven"
-    directory: "/idporten-access-log-spring-boot-4-starter"
+    directory: "/boot4"
     schedule:
       interval: "daily"
     ignore:
@@ -48,7 +48,7 @@ updates:
       - dependency-name: "org.apache.tomcat:*"
         update-types: ["version-update:semver-major"]
     groups:
-      spring-boot-4-logback:
+      logback:
         patterns:
           - "org.springframework.boot:*"
           - "ch.qos.logback*"
